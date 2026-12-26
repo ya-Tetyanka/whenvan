@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-page="time">
 <head>
 <meta charset="utf-8">
 <title>Man and van in Reading, Wokingham and Bracknell | WhenVan</title>
@@ -92,6 +92,7 @@ svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800}
 .dur{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:14px}.dur button{width:64px;height:64px;border:0;border-radius:3px;background:var(--act);color:var(--on);font:800 34px/1 "Schibsted Grotesk",sans-serif;transition:transform .16s cubic-bezier(.3,1.8,.5,1)}.dur button:active{transform:scale(.88)}.dur button:disabled{opacity:.3;cursor:default}
 .dur output{text-align:center;font:800 clamp(84px,11vw,140px)/.9 "Schibsted Grotesk",sans-serif;letter-spacing:-.05em}.dur output small{display:block;font:700 19px/1.2 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;margin-top:6px}
 .line{height:26px;background:var(--tint);border-radius:3px;position:relative;margin:22px 0 8px;overflow:hidden}.line i{position:absolute;inset:0 auto 0 0;background:var(--van);transition:left .35s cubic-bezier(.3,1.25,.4,1),width .35s cubic-bezier(.3,1.25,.4,1)}.ends{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.from{font-weight:800;font-size:20px;line-height:1;margin-bottom:4px}.from[hidden],.ns[hidden]{display:none}.ns{background:var(--tint);padding:16px 18px;margin-top:6px;border-radius:3px}.ns a{color:inherit;font-weight:700;display:inline-block;padding:8px 0}
 .tip{color:var(--soft);margin-top:14px;max-width:34em}
 .route{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
 .f{display:grid;gap:6px;font-weight:600;font-size:15px}
@@ -101,7 +102,7 @@ svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800}
 .opt input::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:2px;background:#fff;transition:transform .28s cubic-bezier(.3,1.6,.5,1)}
 .opt input:checked{background:var(--van)}.opt input:checked::after{transform:translateX(22px)}
 .pay{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;}
-.roll{display:flex;font:800 clamp(92px,12.5vw,158px)/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.055em;height:1em;overflow:hidden}
+.roll{display:flex;font:800 clamp(92px,12.5vw,158px)/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.055em;height:1em;overflow:hidden;padding-right:.09em}
 .roll i{font-style:normal;display:block;transition:transform .6s cubic-bezier(.2,1.1,.3,1),width .3s}.roll i span{display:block;height:1em}
 .end{--ink:#16205f;color:#16205f;background:var(--yel);padding:36px 24px 22px;-webkit-mask:radial-gradient(circle at 10px 0,#0000 5px,#000 5.6px) -1px 0/20px 100%;mask:radial-gradient(circle at 10px 0,#0000 5px,#000 5.6px) -1px 0/20px 100%}.end .btn{background:#16205f;color:#fff}
 .sum{color:inherit;font-size:16px;margin-top:12px}.rows{margin:18px 0 0;border-top:3px solid}.rows div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #16205f33;font-weight:500}.rows dd{margin:0;font-weight:800}.rows dt{min-width:0}
@@ -115,12 +116,14 @@ svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800}
       <div class="dur"><button type="button" id="less" aria-label="Half an hour less">−</button><output id="hrs" aria-live="polite"></output><button type="button" id="more" aria-label="Half an hour more">+</button></div>
       <div class="line" aria-hidden="true"><i id="span"></i></div><div class="ends"><span>2pm</span><span id="when"></span><span>10pm</span></div>
       <p class="tip">Time covers loading, driving and unloading. One item often takes about an hour, a room about two, a small flat about four.</p>
+      <label class="opt"><input type="checkbox" id="ns"><span>I don’t know how long it will take</span></label>
+      <div class="ns" id="nst" hidden>That’s fine. Book one hour to start, then pay for the time you use: £20 for each extra half hour. We agree a limit with you by message first.<br><a href="https://wa.me/447597247169?text=Hi%20WhenVan%2C%20I%20need%20a%20van%20but%20I%E2%80%99m%20not%20sure%20how%20long%20for." >Talk it through on WhatsApp</a></div>
       <div class="route"><label class="f" for="from">Collect from<select id="from"></select></label><label class="f" for="to">Deliver to<select id="to"></select></label></div>
       <label class="opt"><input type="checkbox" id="help"><span>Add someone to load and unload, £25 an hour</span></label>
       <p class="tip">The price includes a van and a driver. The driver doesn’t load.</p>
     </div>
     <div class="end">
-      <div class="pay"><div><div class="roll" id="roll" aria-hidden="true"></div><span class="sr" id="say" aria-live="polite"></span></div><button class="btn" id="book" type="button">Book this time</button></div>
+      <div class="pay"><div><div class="from" id="fr" hidden>From</div><div class="roll" id="roll" aria-hidden="true"></div><span class="sr" id="say" aria-live="polite"></span></div><button class="btn" id="book" type="button">Book this time</button></div>
       <dl class="rows" id="rows"></dl>
       <p class="sum" id="sum"></p>
       <p class="sum" style="font-size:15px">Mileage is estimated between town centres. We confirm the price and agree the details with you by message before you commit. You pay in cash at the end.</p>
@@ -183,6 +186,7 @@ dialog form,.done{padding:26px;display:grid;gap:16px}dialog h2{font-size:32px;pa
 
 <section class="band ask" id="questions"><div class="in"><h2>Good to know</h2><div>
   <details open><summary>Does the driver load my things?</summary><p>No, the driver drives. Load with a friend, or add someone to load and unload for £25 an hour.</p></details>
+  <details><summary>What if I don’t know how long it will take?</summary><p>Book the one-hour minimum and pay for the time you use after that, or message us and we’ll work it out together.</p></details>
   <details><summary>What if I need more time?</summary><p>Tell the driver. If the van is free, every extra half hour is £20, or £32.50 with someone to load. We agree it with you first.</p></details>
   <details><summary>When does my time start?</summary><p>When the van arrives at the first address. It ends when the van is empty at the last one.</p></details>
   <details><summary>What can I put in the van?</summary><p>Anything legal and safe to carry that fits. It’s a medium van, about 2.6m long and 1.3m high inside.</p></details>
@@ -202,27 +206,25 @@ dialog form,.done{padding:26px;display:grid;gap:16px}dialog h2{font-size:32px;pa
   <form id="frm"><h2 id="dt">Your van</h2><div class="tk" id="tk"></div>
     <label class="f" for="nm">Your name<input id="nm" required autocomplete="name"></label>
     <label class="f" for="ph">Mobile number<input id="ph" type="tel" required autocomplete="tel" pattern="[0-9 +()\-]{10,18}" title="A phone number with at least 10 digits"></label>
-    <label class="f" for="wt">What are you moving? (optional)<input id="wt" maxlength="200"></label>
+    <label class="f" for="wt">What are you moving? (optional)<input id="wt" maxlength="200"></label><input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <p style="font-size:15px;color:var(--soft)">No payment now. We’ll message you to agree the details. We use your details only to arrange this delivery. <a href="/terms" style="color:inherit">Terms</a> and <a href="/privacy" style="color:inherit">privacy</a>.</p><button class="btn" id="go">Request this van</button></form>
   <div class="done" id="done" hidden><div class="st" id="st" aria-hidden="true"></div>
     <h2 id="dh"></h2><p id="dm"></p><div class="tk" id="tk2"></div><a class="btn" id="wa" href="https://wa.me/447597247169">Send on WhatsApp</a><button class="btn" type="button" id="cp2" style="background:var(--tint);color:var(--ink)">Copy request</button></div>
 </dialog>
 
+<script src="/wv.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)');
-// Paste the web3forms.com access key here. Requests then go to the inbox behind that key; the address itself never appears on the site.
-const FORM_KEY='';
 const WA='447597247169';
-// Where the visitor came from: whenvan.com/?s=fb-wokingham puts 'Source: fb-wokingham' in the request
-let SRC='';try{const q=new URLSearchParams(location.search);SRC=(q.get('s')||q.get('utm_source')||sessionStorage.getItem('src')||'').replace(/[^\w-]/g,'').slice(0,40);if(SRC)sessionStorage.setItem('src',SRC)}catch{}
 // Edit prices here
 const HOUR=40,MILE=1.4,HELP=25;
 const T={Reading:[51.454,-.973],Wokingham:[51.411,-.834],Bracknell:[51.416,-.749],Ascot:[51.408,-.675],Crowthorne:[51.37,-.792],Earley:[51.433,-.933],Maidenhead:[51.522,-.72],Newbury:[51.401,-1.323],Sandhurst:[51.346,-.804],Slough:[51.51,-.595],Thatcham:[51.404,-1.26],Twyford:[51.477,-.867],Windsor:[51.482,-.607],Winnersh:[51.431,-.878],Woodley:[51.453,-.902]};
 const days=[1,2,3,4,5].map(n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d});
 const key=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
-let S={day:key(days[0]),h:16,n:1,from:'Reading',to:'Wokingham',help:false,nm:'',ph:'',wt:''};
+let S={day:key(days[0]),h:16,n:1,ns:false,from:'Reading',to:'Wokingham',help:false,nm:'',ph:'',wt:''};
 const clock=h=>{const m=Math.round(h%1*60),H=Math.floor(h);return (H%12||12)+(m?'.'+String(m).padStart(2,'0'):'')+(H<12?'am':'pm')};
+const KNOWN=()=>S.ns?'unsure':'yes',WHAT=()=>S.wt;
 const hrs=n=>n+(n===1?' hour':' hours');
 const dayTxt=()=>(days.find(d=>key(d)===S.day)||days[0]).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 const miles=()=>{const a=T[S.from],b=T[S.to],r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),y=(b[0]-a[0])*r;return Math.max(3,Math.round(Math.hypot(x,y)*3959*1.35))};
@@ -231,12 +233,12 @@ const cost=()=>Math.round(S.n*HOUR+miles()*MILE+(S.help?S.n*HELP:0));
 function roll(n){const s=String(n),r=$('roll');
  if(r.children.length!==s.length+1)r.innerHTML='<span>£</span>'+[...s].map(()=>`<i>${[0,1,2,3,4,5,6,7,8,9].map(d=>`<span>${d}</span>`).join('')}</i>`).join('');
  requestAnimationFrame(()=>[...r.querySelectorAll('i')].forEach((e,i)=>{e.style.transform=`translateY(-${s[i]}em)`;const g=document.createRange();g.selectNodeContents(e.children[s[i]]);e.style.width=g.getBoundingClientRect().width+'px'}))}
-function quote(){S.n=Math.max(1,Math.min(22-S.h,S.n));const m=miles();
- roll(cost());$('say').textContent='£'+cost();$('bp').textContent='£'+cost();
- $('hrs').innerHTML=S.n+`<small>${S.n===1?'hour':'hours'}</small>`;$('less').disabled=S.n<=1;$('more').disabled=S.h+S.n>=22;
- $('span').style.left=(S.h-14)/8*100+'%';$('span').style.width=S.n/8*100+'%';$('when').textContent=clock(S.h)+' to '+clock(S.h+S.n);
- $('rows').innerHTML=[[`Van and driver, ${hrs(S.n)}`,S.n*HOUR],...(S.help?[[`Someone to load, ${hrs(S.n)}`,S.n*HELP]]:[]),[`About ${m} miles`,cost()-S.n*HOUR-(S.help?S.n*HELP:0)]].map(x=>`<div><dt>${x[0]}</dt><dd>£${x[1]}</dd></div>`).join('');
- $('sum').textContent=`${dayTxt()}, ${clock(S.h)} to ${clock(S.h+S.n)}. ${S.from} to ${S.to}.`;
+function quote(){if(S.ns)S.n=1;S.n=Math.max(1,Math.min(22-S.h,S.n));$('ns').checked=S.ns;$('nst').hidden=!S.ns;$('fr').hidden=!S.ns;const m=miles();
+ roll(cost());$('say').textContent=(S.ns?'From ':'')+'£'+cost();$('bp').textContent=(S.ns?'From ':'')+'£'+cost();
+ $('hrs').innerHTML=S.n+`<small>${S.ns?'hour minimum':S.n===1?'hour':'hours'}</small>`;$('less').disabled=S.n<=1;$('more').disabled=S.h+S.n>=22;
+ $('span').style.left=(S.h-14)/8*100+'%';$('span').style.width=S.n/8*100+'%';$('when').textContent=S.ns?'From '+clock(S.h):clock(S.h)+' to '+clock(S.h+S.n);
+ $('rows').innerHTML=[[S.ns?'Van and driver, first hour':`Van and driver, ${hrs(S.n)}`,S.n*HOUR],...(S.help?[[S.ns?'Someone to load, first hour':`Someone to load, ${hrs(S.n)}`,S.n*HELP]]:[]),[`About ${m} miles`,cost()-S.n*HOUR-(S.help?S.n*HELP:0)]].map(x=>`<div><dt>${x[0]}</dt><dd>£${x[1]}</dd></div>`).join('');
+ $('sum').textContent=S.ns?`${dayTxt()}, from ${clock(S.h)}. ${S.from} to ${S.to}. Then £${S.help?'32.50':'20'} for each half hour you use.`:`${dayTxt()}, ${clock(S.h)} to ${clock(S.h+S.n)}. ${S.from} to ${S.to}.`;
  $('bw').textContent=dayTxt().split(' ')[0]+', '+clock(S.h)+', '+hrs(S.n)}
 
 // Sky and van follow the hour
@@ -262,25 +264,27 @@ function start(d){
  if(d&&d.n)S={...S,...d};S.h=Math.max(14,Math.min(21,S.h));if(!days.some(x=>key(x)===S.day))S.day=key(days[0]);
  $('days').innerHTML=days.map((x,i)=>`<label><input type="radio" name="d" id="d${i}" value="${key(x)}" ${key(x)===S.day?'checked':''}><span>${x.toLocaleDateString('en-GB',{weekday:'short'})}<b>${x.getDate()}</b></span></label>`).join('');
  $('road').innerHTML=[14,15,16,17,18,19,20,21].map(h=>`<div class="tick" style="left:calc(${12.5+(h-14)/7*75}% - 1.5px)"><span>${h-12}<small>pm</small></span></div>`).join('');
- for(const i of['from','to']){$(i).innerHTML=Object.keys(T).map(t=>`<option>${t}</option>`).join('');$(i).value=S[i];$(i).onchange=e=>{S[i]=e.target.value;quote()}}
- for(const i of['help']){$(i).checked=S[i];$(i).onchange=e=>{S[i]=e.target.checked;quote()}}
+ for(const i of['from','to']){$(i).innerHTML=Object.keys(T).map(t=>`<option>${t}</option>`).join('');$(i).value=S[i];$(i).onchange=e=>{S[i]=e.target.value;WV.ev('price');quote()}}
+ for(const i of['help']){$(i).checked=S[i];$(i).onchange=e=>{S[i]=e.target.checked;WV.ev('price');quote()}}
  for(const i of['nm','ph','wt']){$(i).value=S[i];$(i).oninput=e=>S[i]=e.target.value}
- $('days').onchange=e=>{S.day=e.target.value;time();quote()};
- $('hour').oninput=e=>{S.h=+e.target.value;time();quote()};
- $('less').onclick=()=>{S.n-=.5;quote()};$('more').onclick=()=>{S.n+=.5;quote()};
- const text=()=>`${dayTxt()}, ${clock(S.h)}, for ${hrs(S.n)}\n${S.from} to ${S.to}, about ${miles()} miles\n${S.help?'With someone to load':'Van and driver only'}\n£${cost()}`;
- const open=()=>{$('frm').hidden=false;$('done').hidden=true;$('go').disabled=false;$('wt').value=S.wt;$('tk').textContent=text();$('dlg').showModal()};
+ $('days').onchange=e=>{S.day=e.target.value;WV.ev('price');time();quote()};
+ $('hour').oninput=e=>{S.h=+e.target.value;WV.ev('price');time();quote()};
+ $('less').onclick=()=>{S.n-=.5;WV.ev('price');quote()};$('more').onclick=()=>{S.ns=false;S.n+=.5;WV.ev('price');quote()};$('ns').onchange=e=>{S.ns=e.target.checked;WV.ev('price');quote()};
+ const text=()=>`${dayTxt()}, ${clock(S.h)}, ${S.ns?'not sure how long, 1 hour minimum':'for '+hrs(S.n)}\n${S.from} to ${S.to}, about ${miles()} miles\n${S.help?'With someone to load':'Van and driver only'}\n${S.ns?'From ':''}£${cost()}`;
+ const open=()=>{WV.ev('form');$('frm').hidden=false;$('done').hidden=true;$('go').disabled=false;$('wt').value=S.wt;$('tk').textContent=text();$('dlg').showModal()};
  for(const b of['book','book2','book3'])$(b).onclick=open;
  $('addm').onclick=()=>{S.wt=S.wt||'Pickup from a seller';$('price').scrollIntoView()};
  // Marketplace card: runs through the list once when seen, again on tap
  const things=['Bike','Desk','Cot','Fridge','Sofa'];let ti=0,tm=0;const next=()=>{put($('mc'),$('mw'),things[ti++]);if(ti<things.length)tm=setTimeout(next,1300);else ti=0};
  const mo=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!calm.matches){mo.disconnect();tm=setTimeout(next,900)}},{threshold:.6});mo.observe($('mc'));$('mc').parentNode.onclick=()=>{clearTimeout(tm);ti=0;next()};
  $('cls').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
- // Email through the form service when a key is set, WhatsApp always offered
- const send=async(subject,body)=>{let ok=false;if(SRC)body+='\nSource: '+SRC;if(FORM_KEY)try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,from_name:'WhenVan website',subject,message:body})});ok=q.ok}catch{}
-  $('st').textContent=ok?'Sent':'Ready';$('dh').textContent=ok?'Request sent':'One last tap';$('dm').textContent=ok?'We’ll reply to confirm. Want an answer sooner? Send it on WhatsApp too.':'Send this to us on WhatsApp and we’ll reply to confirm.';
-  $('tk2').textContent=body;$('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(body)}`;$('cp2').textContent='Copy request';$('frm').hidden=true;$('done').hidden=false;if(!$('dlg').open)$('dlg').showModal();return ok};
- $('frm').onsubmit=async e=>{e.preventDefault();$('go').disabled=true;await send(`WhenVan: ${dayTxt()}, ${clock(S.h)}`,`WhenVan request\n${text()}${S.wt?'\nMoving: '+S.wt:''}\n${S.nm}, ${S.ph}`);$('go').disabled=false};
+ // Each request goes to the orders table when it is connected, and WhatsApp is always offered
+ $('frm').onsubmit=async e=>{e.preventDefault();if($('hp').value)return;$('go').disabled=true;$('go').textContent='Sending';
+  let body=`WhenVan request\n${text()}${S.wt?'\nMoving: '+S.wt:''}\n${S.nm}, ${S.ph}`;
+  const ok=await WV.send({t:'order',name:S.nm,phone:S.ph,day:S.day,time:clock(S.h),hours:S.n,known:KNOWN(),from:S.from,to:S.to,miles:miles(),load:S.help,what:WHAT(),price:cost()});
+  if(ok)body=body.replace('request','request '+ok.id);else if(WV.src!=='direct')body+='\nSource: '+WV.src;
+  $('st').textContent=ok?'Sent':'Ready';$('dh').textContent=ok?'Request sent':'One last tap';$('dm').textContent=ok?`Your number is ${ok.id}. We’ll message you to agree the details. In a hurry? Send it on WhatsApp too.`:'Send this to us on WhatsApp and we’ll reply to agree the details.';
+  $('tk2').textContent=body;$('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(body)}`;$('cp2').textContent='Copy request';$('frm').hidden=true;$('done').hidden=false;$('go').textContent='Request this van';$('go').disabled=false};
  $('cp2').onclick=async()=>{try{await navigator.clipboard.writeText($('tk2').textContent);$('cp2').textContent='Copied'}catch{getSelection().selectAllChildren($('tk2'));$('cp2').textContent='Selected, now copy it'}};
  const seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('bar').classList.toggle('on',!seen.size)});
  [hero,document.querySelector('.end'),document.querySelector('.fin')].forEach(e=>io.observe(e));
