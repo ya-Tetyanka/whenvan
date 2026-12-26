@@ -162,6 +162,7 @@ svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:800}
       <p class="sum" id="sum"></p>
       <dl class="rows" id="rows"></dl>
       <p class="sum" style="font-size:16px">We estimate the time from what you add. After the time you book, each extra half hour is £20, up to a limit we agree with you first. The driver doesn’t load.</p>
+      <label class="f" for="ph2" style="margin-top:18px;font-size:17px">Your mobile<input id="ph2" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +()\-]{10,18}" title="A phone number with at least 10 digits" style="background:#fff;color:#16205f;height:62px;font-size:20px;font-weight:600"></label>
       <button class="btn" type="button" id="book">Book the van</button>
     </div>
   </div>
@@ -336,7 +337,10 @@ function start(d){
  $('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;WV.ev('price');if(b.dataset.d>0)S.load.push(k);else S.load.splice(S.load.lastIndexOf(k),1);quote(b.dataset.d>0?k:'')};
  const text=()=>`${dayTxt()}, ${clock(S.h)}\n${S.from?'From: '+S.from+'\n':''}${S.to?'To: '+S.to+'\n':''}${S.ns?'1 hour minimum':'about '+hrs(S.n)}${S.help?', with someone to load':''}\n${S.ns||!known()?'From ':''}£${cost()}${WHAT()?'\nMoving: '+WHAT():''}`;
  const toForm=()=>{if($('frm').reportValidity())$('frm').requestSubmit()};
- for(const b of['book','book2','book3'])$(b).onclick=toForm;
+ for(const b of['book2','book3'])$(b).onclick=toForm;
+ // The mobile field stands at the top and beside the price, and both copy each other
+ $('ph2').value=S.ph;$('ph').addEventListener('input',()=>$('ph2').value=$('ph').value);$('ph2').oninput=()=>{S.ph=$('ph').value=$('ph2').value;WV.ev('form')};
+ $('book').onclick=()=>{if($('ph2').reportValidity())$('frm').requestSubmit()};
  $('addm').onclick=()=>{$('price').scrollIntoView()};
  // Marketplace card: runs through the list once when seen, again on tap
  const things=['Bike','Desk','Cot','Fridge','Sofa'];let ti=0,tm=0;const next=()=>{put($('mc'),$('mw'),things[ti++]);if(ti<things.length)tm=setTimeout(next,1300);else ti=0};
