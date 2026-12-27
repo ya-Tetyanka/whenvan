@@ -333,7 +333,7 @@ function paint(){const h=Math.max(14,Math.min(21,pos)),p=(pos-14)/7;hero.style.s
  const t=g.querySelector('.htg');t.setAttribute('transform',`translate(${t.dataset.x} ${t.dataset.y}) rotate(${9+Math.max(-26,Math.min(26,v*110))})`)}
 function drive(){vel+=(S.h-pos)*.055;vel*=.76;pos+=vel;if(Math.abs(S.h-pos)<.002&&Math.abs(vel)<.002){pos=S.h;vel=0;run=0;paint();return}paint();run=requestAnimationFrame(drive)}
 function time(){const di=Math.max(0,days.findIndex(d=>key(d)===S.day));if(ob!==di){OB.forEach((g,i)=>{g.classList.toggle('on',i===di);g.classList.toggle('hop',i===di&&ob!==null)});ob=di}tag();
- $('plan').textContent=days[di].toLocaleDateString('en-GB',{weekday:'long'})+', '+clock(S.h)+'. '+OB[di].dataset.n+' is already in the van.';$('hour').value=S.h;$('hour').setAttribute('aria-valuetext',clock(S.h));
+ $('plan').textContent=days[di].toLocaleDateString('en-GB',{weekday:'long'})+', '+clock(S.h)+'. We’ll bring the van.';$('hour').value=S.h;$('hour').setAttribute('aria-valuetext',clock(S.h));
  if(calm.matches){pos=S.h;vel=0;paint()}else if(!run)run=requestAnimationFrame(drive);
  const before=new Date(days.find(d=>key(d)===S.day)||days[0]);before.setDate(before.getDate()-1);
  $('tl').innerHTML=[['Straight away','Thanks for saying when! We’ll be in touch within 30 minutes to agree the rest.'],[before.toLocaleDateString('en-GB',{weekday:'long'})+', 6pm',`See you tomorrow at ${clock(S.h)}. Here’s your driver’s name and number.`],[clock(S.h-1),'Your van will be with you in about an hour. Reply here if anything has changed.'],[clock(S.h),'Your van is outside. Your time starts now.']].map(a=>`<li><time>${a[0]}</time><p>${a[1]}</p></li>`).join('')}
