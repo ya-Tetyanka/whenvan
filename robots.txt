@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whenvan.com/sitemap.xml
+Sitemap: https://whenvan.co.uk/sitemap.xml
